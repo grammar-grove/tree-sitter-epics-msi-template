@@ -1,0 +1,170 @@
+===
+Reference in parentheses
+===
+
+$(DEVICE)
+
+---
+
+(macro_expansion
+  (variable))
+
+===
+Reference in braces
+===
+
+${PORT}
+
+---
+
+(macro_expansion
+  (variable))
+
+===
+Macro in the name
+===
+
+$(AXIS$(N))
+
+---
+
+(macro_expansion
+  (variable
+    (macro_expansion
+      (variable))))
+
+===
+Default value
+===
+
+$(SCAN=Passive)
+
+---
+
+(macro_expansion
+  (variable)
+  (string))
+
+===
+Default with punctuation
+===
+
+$(PREFIX=LAB:pump-1.VAL)
+
+---
+
+(macro_expansion
+  (variable)
+  (string))
+
+===
+Default with spaces and a dollar
+===
+
+${DESC=cost in $ per hour}
+
+---
+
+(macro_expansion
+  (variable)
+  (string))
+
+===
+Default built from references
+===
+
+${PV=$(P)$(R):Temp}
+
+---
+
+(macro_expansion
+  (variable)
+  (string
+    (macro_expansion
+      (variable))
+    (macro_expansion
+      (variable))))
+
+===
+Empty default
+===
+
+$(OFFSET=)
+
+---
+
+(macro_expansion
+  (variable))
+
+===
+Empty default, nested
+===
+
+$(COUNT=$(MAX=))
+
+---
+
+(macro_expansion
+  (variable)
+  (string
+    (macro_expansion
+      (variable))))
+
+===
+Quoted default
+===
+
+$(LABEL="a, b (c) $(UNIT)")
+
+---
+
+(macro_expansion
+  (variable)
+  (string
+    (quoted_string
+      (quoted_string_text_fragment)
+      (macro_expansion
+        (variable)))))
+
+===
+Escapes in a quoted default
+===
+
+$(LABEL="say \"hi\" \\ twice")
+
+---
+
+(macro_expansion
+  (variable)
+  (string
+    (quoted_string
+      (quoted_string_text_fragment)
+      (escape_sequence)
+      (quoted_string_text_fragment)
+      (escape_sequence)
+      (quoted_string_text_fragment)
+      (escape_sequence)
+      (quoted_string_text_fragment))))
+
+===
+Scoped macro definitions
+===
+
+${TABLE=main,P=LAB:,R=,N=$(N=2)}
+
+---
+
+(macro_expansion
+  (variable)
+  (string)
+  (override
+    (variable)
+    (string))
+  (override
+    (variable))
+  (override
+    (variable)
+    (string
+      (macro_expansion
+        (variable)
+        (string)))))
